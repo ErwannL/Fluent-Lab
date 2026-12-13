@@ -1,34 +1,48 @@
 # Fluent Lab
 
-Site vitrine d'une professeure d'anglais qui donne des cours en ligne.
+Site vitrine d'une professeure d'anglais qui donne des cours en ligne, avec un espace admin pour tout modifier sans toucher au code.
 
-Site statique sans build, servi par GitHub Pages depuis la branche `main`.
+## Ce qu'il y a dans le dépôt
 
-- `index.html` : la page. Elle lit tout son contenu dans `content.json`.
-- `content.json` : tous les textes, prix, offres, créneaux, couleurs. À modifier depuis l'admin, pas à la main.
-- `admin/` : l'espace d'administration (adresse du site + `/admin/`).
-- `images/` : les photos envoyées depuis l'admin.
+- `index.html` : la page publique. Elle lit son contenu sur le serveur (`api/index.php?a=content`).
+- `admin/` : l'espace d'administration, à l'adresse du site + `/admin/`.
+- `api/` : le petit serveur PHP (connexion, contenu, photos, historique).
+- `config.php` : les réglages du serveur (code d'installation, dossier de la base).
+- `content.json` : le contenu de départ. Il remplit la base au premier lancement, et sert de secours si le serveur ne répond pas.
+- `data/` : la base de données SQLite (créée toute seule, jamais servie au navigateur).
+- `uploads/` : les photos envoyées depuis l'admin.
 
-## L'admin
+## Hébergement
 
-L'admin permet de tout modifier sans toucher au code, avec un aperçu en direct (ordinateur et téléphone), puis de publier en un clic. Il sait aussi revenir à une ancienne version, changer le mot de passe et télécharger une sauvegarde.
+N'importe quel hébergement **PHP 8 + Apache ou LiteSpeed** (hébergement mutualisé classique : o2switch, Hostinger, OVH, etc.), avec les extensions `pdo_sqlite` et `fileinfo`, présentes presque partout. Pas de base MySQL à créer : la base SQLite est un simple fichier dans `data/`.
 
-Comment ça marche : l'admin publie en écrivant `content.json` dans ce dépôt via l'API GitHub. GitHub Pages remet le site à jour en une à deux minutes.
+GitHub Pages ne sait pas exécuter de PHP : le site s'y affiche avec `content.json`, mais l'admin n'y fonctionne pas.
 
-### Installation (une seule fois)
+## Mise en ligne (une seule fois)
 
-1. Créer un jeton GitHub « fine-grained » : https://github.com/settings/personal-access-tokens/new
-   - Repository access : *Only select repositories* → `ErwannL/Fluent-Lab`
-   - Permissions → Repository → **Contents : Read and write** (rien d'autre)
-2. Ouvrir `https://<adresse du site>/admin/`, cliquer sur « Première installation », coller le jeton et choisir le mot de passe de l'admin (12 caractères minimum).
-3. Donner l'adresse et le mot de passe à la prof.
+1. Dans `config.php`, remplace `change-moi` par un code d'installation à toi.
+2. Envoie tous les fichiers du dépôt sur l'hébergement (FTP ou gestionnaire de fichiers), y compris les fichiers `.htaccess`. Les dossiers `data/` et `uploads/` doivent être accessibles en écriture par PHP.
+3. Ouvre `https://<adresse du site>/admin/`, tape le code d'installation et choisis le mot de passe de l'admin (12 caractères minimum).
+4. Donne l'adresse `/admin/` et le mot de passe à la prof.
 
-Le jeton est chiffré dans le navigateur avec le mot de passe (PBKDF2-SHA256, 600 000 itérations, AES-256-GCM) et seul ce bloc chiffré est enregistré dans `admin/cle.json`. Sans le mot de passe, il est inutilisable. Choisir un mot de passe long, puisque le dépôt est public.
+Sur un serveur nginx (qui ignore les `.htaccess`), règle `data_dir` dans `config.php` sur un dossier hors du dossier public.
 
-Quand le jeton expire, refaire l'étape 2 avec un nouveau jeton (le lien « clé à renouveler » sous la connexion).
+## Ce que fait l'admin
+
+Tout le contenu se modifie avec un aperçu en direct (ordinateur et téléphone) : textes, prix, offres solo et duo, thèmes, curseur de confiance, méthode, créneaux, coordonnées, photo, couleurs, parties affichées ou masquées. « Publier » met le site à jour immédiatement. Les « Réglages » permettent de revenir à une ancienne version (les 100 dernières sont gardées), de changer le mot de passe et de télécharger une sauvegarde.
+
+Sécurité : mot de passe haché (bcrypt) en base, session en cookie `HttpOnly` + `SameSite=Strict`, jeton anti-CSRF sur chaque écriture, 8 essais ratés maximum par quart d'heure, photos vérifiées et renommées par le serveur.
+
+### Mot de passe oublié
+
+Supprimer la ligne `password` de la table `settings` dans `data/site.sqlite` (par exemple avec `sqlite3 data/site.sqlite "DELETE FROM settings WHERE k='password'"`), puis refaire l'étape 3 avec le code d'installation.
 
 ## En local
 
-`content.json` est chargé par `fetch`, il faut donc un petit serveur : `python3 -m http.server`, puis http://localhost:8000.
+```
+php -S localhost:8000
+```
+
+puis http://localhost:8000 et http://localhost:8000/admin/.
 
 Les signatures du pied de page (Orqea, Erwann Laplante) sont dans `index.html` et ne sont pas modifiables depuis l'admin.

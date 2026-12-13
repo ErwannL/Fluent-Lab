@@ -1,0 +1,4 @@
+# Seules les images sont servies depuis ce dossier.
+<FilesMatch "\.(?!(jpe?g|png|webp)$)[^.]+$">
+  Require all denied
+</FilesMatch>
