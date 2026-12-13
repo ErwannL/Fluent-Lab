@@ -1,0 +1,8 @@
+# Fichiers internes jamais servis
+<FilesMatch "^(config\.php|README\.md)$">
+  Require all denied
+</FilesMatch>
+<Files "_lib.php">
+  Require all denied
+</Files>
+Options -Indexes

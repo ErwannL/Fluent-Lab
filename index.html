@@ -548,7 +548,7 @@ document.addEventListener('keydown',e=>{const o=D.classList.contains('open');
 if(preview){document.documentElement.classList.add('apercu');
  addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data||{};if(d.type==='fl-content'){const y=scrollY;render(d.content);scrollTo(0,y)}else if(d.type==='fl-scroll'){const t=$(d.to);if(t&&!t.hidden)t.scrollIntoView()}});
  parent.postMessage({type:'fl-ready'},'*')}
-else fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(render).catch(()=>{document.body.classList.remove('loading');document.body.insertAdjacentHTML('beforeend','<div class="oops" role="alert">Le contenu du site n\'a pas pu être chargé. Rechargez la page dans un instant.</div>')});
+else fetch('api/index.php?a=content',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(()=>fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()})).then(render).catch(()=>{document.body.classList.remove('loading');document.body.insertAdjacentHTML('beforeend','<div class="oops" role="alert">Le contenu du site n\'a pas pu être chargé. Rechargez la page dans un instant.</div>')});
 }
 </script>
 </body>
