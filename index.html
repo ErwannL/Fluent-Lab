@@ -217,6 +217,16 @@ footer{background:var(--ink);color:var(--paper);padding:60px 0 0;overflow:hidden
 .wordmark{font-size:clamp(80px,21vw,330px);font-weight:900;font-stretch:125%;line-height:.78;letter-spacing:-.04em;white-space:nowrap;margin-top:50px;color:var(--blue);display:flex;align-items:baseline}
 .wordmark i{font-family:"Instrument Serif";font-weight:400;color:var(--lime);letter-spacing:-.02em}
 
+/* signatures, comme sur GachaPulse */
+.credits{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid #2a2a2e}
+.credits a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;color:#a9a9a4;white-space:nowrap;transition:color .2s}
+.credits a:hover{color:var(--paper)}
+.credits .pre{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6e6e72}
+.credits svg{width:20px;height:20px;flex:none}
+.credits strong{font-weight:800;color:var(--paper);font-size:15px}
+.credits .dev strong{font-weight:700;color:#c9c9c4}
+.credits .dev:hover strong{color:var(--paper)}
+
 /* apparition au défilement */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -356,6 +366,10 @@ footer{background:var(--ink);color:var(--paper);padding:60px 0 0;overflow:hidden
 
 <footer>
   <div class="wrap fgrid"><span>© 2027 Fluent Lab · cours d'anglais en ligne</span><span><a href="#reserver">Réserver</a> · <a href="#tarifs">Tarifs</a> · <a href="#top">Haut de page</a></span></div>
+  <div class="wrap credits">
+    <a class="own" href="https://orqea.dev" target="_blank" rel="noreferrer noopener" aria-label="Boosted by Orqea (nouvel onglet)"><span class="pre">Boosted by</span><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs><circle cx="50" cy="50" r="34" stroke="url(#og)" stroke-width="1.5" opacity=".3" fill="none"/><line x1="22" y1="78" x2="78" y2="22" stroke="url(#og)" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="22" r="5" fill="url(#og)"/><circle cx="50" cy="50" r="11" fill="url(#og)"/><circle cx="22" cy="50" r="3.5" fill="url(#og)"/><circle cx="50" cy="86" r="3.5" fill="url(#og)"/><circle cx="86" cy="62" r="3.5" fill="url(#og)" opacity=".7"/></svg><strong>Orqea</strong></a>
+    <a class="dev" href="https://github.com/erwannL" target="_blank" rel="noreferrer noopener" aria-label="Developed by Erwann Laplante, portfolio (nouvel onglet)"><span class="pre">Developed by</span><strong>Erwann Laplante</strong></a>
+  </div>
   <div class="wordmark" aria-hidden="true">fluent<i>/</i>lab</div>
 </footer>
 
