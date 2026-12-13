@@ -255,127 +255,140 @@ footer{background:var(--ink);color:var(--paper);padding:60px 0 0;overflow:hidden
 .none b{display:block;font-size:22px;font-stretch:112%}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.line>span{transform:none}.manifest .w{opacity:1}.mark path{stroke-dashoffset:0}}
+
+/* contenu piloté par content.json (modifiable depuis /admin) */
+[hidden]{display:none!important}
+header,main,footer{transition:opacity .5s}
+body.loading header,body.loading main,body.loading footer{opacity:0}
+.avatar.photo{display:block}
+.avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.method{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+@media(max-width:900px){.method{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.method{grid-template-columns:1fr}}
+.oops{position:fixed;inset:auto 16px 16px;z-index:200;background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:14px 18px;font-weight:600;box-shadow:4px 4px 0 var(--ink)}
+.hero h1 .line>span>.serif{display:inline}
+.apercu .rv{opacity:1;transform:none}.apercu .line>span{transform:none}
 </style>
 </head>
-<body>
+<body class="loading">
 
 <header><div class="wrap"><nav>
-  <a class="logo" href="#top">fluent<i>/</i>lab</a>
-  <div class="menu"><a href="#pour-qui">Pour qui</a><a href="#themes">Thèmes</a><a href="#confiance">Confiance</a><a href="#tarifs">Tarifs</a><a href="#reserver">Réserver</a></div>
-  <button class="sbtn" id="openD" aria-label="Ouvrir le dictionnaire du site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Chercher</span><kbd>Ctrl K</kbd></button>
+  <a class="logo" href="#top" id="logo"></a>
+  <div class="menu" id="menu"></div>
+  <button class="sbtn" id="openD" aria-label="Ouvrir le dictionnaire du site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t" data-t="site.search_label"></span><kbd>Ctrl K</kbd></button>
 </nav></div></header>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <h1 aria-label="Ose parler anglais, même avec des fautes.">
-      <span class="line"><span>Ose</span></span>
-      <span class="line"><span><span class="swap" id="swap"><span class="ph" id="swapPh">/paʁ.le/</span><span id="swapW">parler</span></span></span></span>
-      <span class="line"><span>anglais<span class="serif">,</span></span></span>
-      <span class="line"><span class="serif">même avec des fautes.</span></span>
+    <h1 id="h1">
+      <span class="line"><span data-h="hero.line1"></span></span>
+      <span class="line"><span><span class="swap" id="swap"><span class="ph" id="swapPh"></span><span id="swapW"></span></span></span></span>
+      <span class="line"><span data-h="hero.line3"></span></span>
+      <span class="line"><span class="serif" data-h="hero.line4"></span></span>
     </h1>
     <div class="hero-foot">
       <div>
-        <p>Cours particuliers en visio avec Clara. On ne vous fait pas réciter des listes : on vous fait parler, de vous, de votre travail, de vos voyages, jusqu'à ce que l'anglais sorte tout seul.</p>
-        <div class="cta"><a class="btn" href="#reserver">Réserver l'appel gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn alt" href="#tarifs">Voir les tarifs</a></div>
+        <p data-t="hero.text"></p>
+        <div class="cta"><a class="btn" href="#reserver" id="cta1"><span data-t="hero.cta_main"></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn alt" href="#tarifs" id="cta2" data-t="hero.cta_second"></a></div>
       </div>
-      <a class="seal" href="#reserver" aria-label="Appel découverte gratuit de 20 minutes">
-        <svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#c">APPEL DÉCOUVERTE · 20 MIN · OFFERT ·</textPath></text></svg>
-        <b>Free!</b>
+      <a class="seal" href="#reserver" id="seal">
+        <svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="c" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#c" data-t="hero.seal_text"></textPath></text></svg>
+        <b data-t="hero.seal_badge"></b>
       </a>
     </div>
   </div>
-  <div class="tick" aria-label="Erreurs fréquentes corrigées en cours"><div class="row" id="tick"></div></div>
+  <div class="tick" id="tickWrap" aria-label="Erreurs fréquentes corrigées en cours"><div class="row" id="tick"></div></div>
 </section>
 
-<section class="paper intro" id="presentation"><div class="wrap intro-grid">
+<section class="paper intro" id="presentation" data-s="intro"><div class="wrap intro-grid">
   <div class="idcard rv">
-    <div class="avatar"><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="74" r="40" fill="#f3f2ec"/><path d="M58 66c4-36 80-40 84 4-10-14-40-22-84-4z" fill="#0b0b0c"/><path d="M58 66c-6 30 0 60-10 76h30c-6-22-14-46-20-76z" fill="#0b0b0c"/><path d="M30 180c6-40 36-58 70-58s64 18 70 58z" fill="#c4ff3a"/><circle cx="86" cy="80" r="3.5" fill="#0b0b0c"/><circle cx="114" cy="80" r="3.5" fill="#0b0b0c"/><path d="M88 96q12 10 24 0" fill="none" stroke="#0b0b0c" stroke-width="3.5" stroke-linecap="round"/></svg></div>
-    <b>Clara</b><small>Prof d'anglais · cours en visio</small>
-    <div class="tags"><span>Tous niveaux</span><span>Ados et adultes</span><span>Oral avant tout</span></div>
+    <div class="avatar" id="avatar"></div>
+    <b data-t="intro.name"></b><small data-t="intro.role"></small>
+    <div class="tags" id="tags"></div>
   </div>
   <div>
-    <div class="kick rv"><b>Présentation</b><span class="ph">/pʁe.zɑ̃.ta.sjɔ̃/ · nom féminin</span></div>
-    <p class="manifest" id="manifest">Vous avez fait sept ans d'anglais à l'école et pourtant, au moment de parler, <span class="mark" data-shape="circle">plus rien</span> ne sort. Ce n'est pas un problème de niveau. C'est un problème de <span class="mark u" data-shape="under">confiance</span>. Mes cours servent à ça : un endroit où l'on peut se tromper, recommencer, et enfin <span class="mark" data-shape="circle">parler</span>.</p>
+    <div class="kick rv"><b data-t="intro.kicker"></b><span class="ph" data-t="intro.phonetic"></span></div>
+    <p class="manifest" id="manifest"></p>
   </div>
 </div></section>
 
-<section class="blue who" id="pour-qui"><div class="wrap">
+<section class="blue who" id="pour-qui" data-s="who"><div class="wrap">
   <div class="whohead">
-    <div><div class="kick rv"><b>Pour qui</b><span class="ph">/fɔːr huː/</span></div><h2 class="h2 rv">Vous vous<br>reconnaissez ?</h2></div>
-    <p class="rv">Touchez une ligne pour voir comment on travaille ensemble.</p>
+    <div><div class="kick rv"><b data-t="who.kicker"></b><span class="ph" data-t="who.phonetic"></span></div><h2 class="h2 rv" data-h="who.title"></h2></div>
+    <p class="rv" data-t="who.subtitle"></p>
   </div>
   <div class="list" id="who"></div>
 </div></section>
 
-<section class="dark themes" id="themes">
+<section class="dark themes" id="themes" data-s="themes">
   <div class="wrap top">
-    <div><div class="kick rv"><b>Thématiques</b><span class="ph">/ˈθiːmz/</span></div><h2 class="h2 rv">Ce qu'on<br>travaille</h2></div>
-    <div><p class="rv">Des cartes mémo, comme en cours. Retournez-les pour voir le programme.</p><div class="arrows rv" style="margin-top:18px"><button id="prev" aria-label="Carte précédente">←</button><button id="next" aria-label="Carte suivante">→</button></div></div>
+    <div><div class="kick rv"><b data-t="themes.kicker"></b><span class="ph" data-t="themes.phonetic"></span></div><h2 class="h2 rv" data-h="themes.title"></h2></div>
+    <div><p class="rv" data-t="themes.subtitle"></p><div class="arrows rv" style="margin-top:18px"><button id="prev" aria-label="Carte précédente">←</button><button id="next" aria-label="Carte suivante">→</button></div></div>
   </div>
   <div class="deck" id="deck"></div>
-  <div class="wrap hint">Astuce : flèches gauche et droite pour faire défiler.</div>
+  <div class="wrap hint" data-t="themes.hint"></div>
 </section>
 
-<section class="on-lime conf" id="confiance"><div class="wrap">
+<section class="on-lime conf" id="confiance" data-s="confidence"><div class="wrap">
   <div class="conf-grid">
     <div>
-      <div class="kick rv"><b>Confiance en soi</b><span class="ph">/ˈkɒn.fɪ.dəns/</span></div>
-      <h2 class="h2 rv">La peur de parler, <span class="serif">ça se travaille.</span></h2>
-      <p class="lede rv">Beaucoup de mes élèves comprennent bien l'anglais mais se figent dès qu'il faut répondre. On s'occupe de ce blocage en premier, sans jugement et sans note.</p>
+      <div class="kick rv"><b data-t="confidence.kicker"></b><span class="ph" data-t="confidence.phonetic"></span></div>
+      <h2 class="h2 rv" data-h="confidence.title"></h2>
+      <p class="lede rv" data-t="confidence.lede"></p>
     </div>
-    <div class="feel rv">
-      <label for="fear">Quand quelqu'un me parle en anglais, je…</label>
+    <div class="feel rv" id="feel">
+      <label for="fear" data-t="confidence.question"></label>
       <div class="face-ico" id="fIco" aria-hidden="true"></div>
       <input type="range" id="fear" min="0" max="4" step="1" value="1">
-      <div class="scale"><span>me fige</span><span>suis à l'aise</span></div>
+      <div class="scale"><span data-t="confidence.scale_low"></span><span data-t="confidence.scale_high"></span></div>
       <div class="answer" id="fAns" aria-live="polite"></div>
     </div>
   </div>
   <div class="method" id="method"></div>
 </div></section>
 
-<section class="paper prices" id="tarifs"><div class="wrap">
+<section class="paper prices" id="tarifs" data-s="prices"><div class="wrap">
   <div class="ph-row">
-    <div><div class="kick rv"><b>Tarifs</b><span class="ph">/ˈpraɪ.sɪz/</span></div><h2 class="h2 rv">Simple,<br><span class="serif">sans engagement</span></h2></div>
-    <div class="seg rv" role="group" aria-label="Formule"><button data-m="solo" aria-pressed="true">En individuel</button><button data-m="duo" aria-pressed="false">En duo</button></div>
+    <div><div class="kick rv"><b data-t="prices.kicker"></b><span class="ph" data-t="prices.phonetic"></span></div><h2 class="h2 rv" data-h="prices.title"></h2></div>
+    <div class="seg rv" id="seg" role="group" aria-label="Formule"><button data-m="solo" aria-pressed="true" data-t="prices.tab_solo"></button><button data-m="duo" aria-pressed="false" data-t="prices.tab_duo"></button></div>
   </div>
   <div class="tickets" id="tickets"></div>
-  <p class="fine">Maquette : le prénom, les tarifs et les coordonnées sont des exemples à remplacer.</p>
+  <p class="fine" data-t="prices.fine"></p>
 </div></section>
 
-<section class="blue book" id="reserver"><div class="wrap book-grid">
+<section class="blue book" id="reserver" data-s="booking"><div class="wrap book-grid">
   <div>
-    <div class="kick rv"><b>Réservation</b><span class="ph">/ʁe.zɛʁ.va.sjɔ̃/</span></div>
-    <h2 class="h2 rv">Let's<br><span class="serif">talk.</span></h2>
-    <p class="lede rv">20 minutes en visio pour faire connaissance, évaluer votre niveau et fixer un objectif. C'est gratuit, et vous repartez avec trois conseils concrets même si vous ne continuez pas.</p>
-    <div class="coords rv"><b>Écrire</b><span>bonjour@fluent-lab.fr</span><b>Où</b><span>Zoom ou Google Meet</span><b>Réponse</b><span>sous 24 h, du lundi au samedi</span></div>
+    <div class="kick rv"><b data-t="booking.kicker"></b><span class="ph" data-t="booking.phonetic"></span></div>
+    <h2 class="h2 rv" data-h="booking.title"></h2>
+    <p class="lede rv" data-t="booking.lede"></p>
+    <div class="coords rv" id="coords"></div>
   </div>
   <form id="form" class="rv">
     <label class="f">Prénom<input id="fn" required autocomplete="given-name"></label>
     <label class="f">Email<input id="fm" type="email" required autocomplete="email"></label>
-    <label class="f">Niveau<select id="fl"><option>Je ne sais pas</option><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select></label>
-    <label class="f">Objectif<select id="fo"><option>Oser parler</option><option>Anglais pro</option><option>Examen</option><option>Voyage</option><option>Pour mon enfant</option></select></label>
-    <div class="f full">Créneau<div class="slots" id="slots"></div></div>
+    <label class="f" id="flWrap">Niveau<select id="fl"></select></label>
+    <label class="f" id="foWrap">Objectif<select id="fo"></select></label>
+    <div class="f full" id="slotsWrap">Créneau<div class="slots" id="slots"></div></div>
     <label class="f full">Un mot sur vous (facultatif)<textarea id="fx" rows="3"></textarea></label>
-    <div class="full"><button class="btn" type="submit">Envoyer ma demande</button></div>
+    <div class="full"><button class="btn" type="submit" data-t="booking.submit"></button></div>
     <div class="ok full" id="ok" role="status"></div>
   </form>
 </div></section>
 </main>
 
 <footer>
-  <div class="wrap fgrid"><span>© 2027 Fluent Lab · cours d'anglais en ligne</span><span><a href="#reserver">Réserver</a> · <a href="#tarifs">Tarifs</a> · <a href="#top">Haut de page</a></span></div>
+  <div class="wrap fgrid"><span data-t="footer.copyright"></span><span id="flinks"></span></div>
   <div class="wrap credits">
     <a class="own" href="https://orqea.dev" target="_blank" rel="noreferrer noopener" aria-label="Boosted by Orqea (nouvel onglet)"><span class="pre">Boosted by</span><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs><circle cx="50" cy="50" r="34" stroke="url(#og)" stroke-width="1.5" opacity=".3" fill="none"/><line x1="22" y1="78" x2="78" y2="22" stroke="url(#og)" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="22" r="5" fill="url(#og)"/><circle cx="50" cy="50" r="11" fill="url(#og)"/><circle cx="22" cy="50" r="3.5" fill="url(#og)"/><circle cx="50" cy="86" r="3.5" fill="url(#og)"/><circle cx="86" cy="62" r="3.5" fill="url(#og)" opacity=".7"/></svg><strong>Orqea</strong></a>
     <a class="dev" href="https://github.com/erwannL" target="_blank" rel="noreferrer noopener" aria-label="Developed by Erwann Laplante, portfolio (nouvel onglet)"><span class="pre">Developed by</span><strong>Erwann Laplante</strong></a>
   </div>
-  <div class="wordmark" aria-hidden="true">fluent<i>/</i>lab</div>
+  <div class="wordmark" aria-hidden="true" id="wordmark"></div>
 </footer>
 
 <div id="dict" role="dialog" aria-modal="true" aria-label="Dictionnaire du site">
   <div class="dbox">
-    <div class="dq"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dIn" placeholder="Tarif, thème, examen, peur de parler…" autocomplete="off"><kbd>Échap</kbd></div>
+    <div class="dq"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dIn" autocomplete="off"><kbd>Échap</kbd></div>
     <div id="dres" role="listbox"></div>
     <div class="dfoot"><span>↑ ↓ pour choisir</span><span>Entrée pour y aller</span><span>« / » ou Ctrl K pour ouvrir</span></div>
   </div>
@@ -385,109 +398,128 @@ footer{background:var(--ink);color:var(--paper);padding:60px 0 0;overflow:hidden
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const preview=new URLSearchParams(location.search).has('apercu');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* texte enrichi : *mots* en italique serif, retour à la ligne = saut de ligne */
+const rt=s=>esc(s).replace(/\*([^*]+)\*/g,'<span class="serif">$1</span>').replace(/\n/g,'<br>');
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const arr=a=>Array.isArray(a)?a:[];
+const roman=n=>{let r='';[[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+let S=null;
 
 /* mot qui change dans le titre */
-const words=[['parler','/paʁ.le/'],['speak','/spiːk/'],['oser','/o.ze/'],['dare','/deər/']];
-let wi=0;const sw=$('#swapW'),sp=$('#swapPh');const glyph='abcdefghijklmnopqrstuvwxyzéè';
-const scramble=(to,ph)=>{let f=0;const len=Math.max(to.length,sw.textContent.length);const t=setInterval(()=>{f++;sw.textContent=Array.from({length:len},(_,i)=>i<f/2?(to[i]||''):glyph[Math.random()*glyph.length|0]).join('');if(f/2>=len){clearInterval(t);sw.textContent=to}},38);sp.textContent=ph};
-if(!calm)setInterval(()=>{wi=(wi+1)%words.length;scramble(...words[wi])},2600);
+let words=[],wi=0;const sw=$('#swapW'),sp=$('#swapPh');const glyph='abcdefghijklmnopqrstuvwxyzéè';let scr=null;
+const scramble=(to,ph)=>{clearInterval(scr);let f=0;const len=Math.max(to.length,sw.textContent.length);scr=setInterval(()=>{f++;sw.textContent=Array.from({length:len},(_,i)=>i<f/2?(to[i]||''):glyph[Math.random()*glyph.length|0]).join('');if(f/2>=len){clearInterval(scr);sw.textContent=to}},38);sp.textContent=ph};
+if(!calm)setInterval(()=>{if(words.length<2)return;wi=(wi+1)%words.length;scramble(words[wi].word||'',words[wi].phonetic||'')},2600);
 
 /* bandeau des erreurs fréquentes */
-const errs=[['I am agree','I agree'],['I have 30 years','I\'m 30'],['actually = actuellement','actually = en fait'],['I\'m going to the doctor\'s since 2 days','I\'ve been… for 2 days'],['an information','some information'],['depend of','depend on'],['make a photo','take a photo']];
-const tk=errs.map(([a,b])=>`<span><s>${a}</s><em>→</em>${b}<i></i></span>`).join('');
-$('#tick').innerHTML=tk+tk;
 let tx=0,vel=0,lastY=scrollY;const row=$('#tick');
-const loop=()=>{const y=scrollY;vel=vel*.9+(y-lastY)*.1;lastY=y;tx-=.6+Math.abs(vel)*.25;const w=row.scrollWidth/2;if(-tx>w)tx+=w;row.style.transform=`translateX(${tx}px)`;requestAnimationFrame(loop)};
+const loop=()=>{const y=scrollY;vel=vel*.9+(y-lastY)*.1;lastY=y;tx-=.6+Math.abs(vel)*.25;const w=row.scrollWidth/2;if(w&&-tx>w)tx+=w;row.style.transform=`translateX(${tx}px)`;requestAnimationFrame(loop)};
 if(!calm)requestAnimationFrame(loop);
 
-/* texte du manifeste qui s'allume mot par mot */
-const man=$('#manifest');
-[...man.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)});n.replaceWith(f)}else n.classList.add('w')});
+/* manifeste qui s'allume mot par mot */
+const man=$('#manifest');let ws=[];
 const shapes={circle:'<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M8 22C6 8 40 3 62 5s34 8 32 18-30 14-52 13S4 30 10 16C14 9 30 6 44 6"/></svg>',under:'<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path pathLength="1" d="M2 12C20 6 40 15 60 9s30-2 38 2"/></svg>'};
-$$('.mark').forEach(m=>m.insertAdjacentHTML('beforeend',shapes[m.dataset.shape]));
-const ws=$$('#manifest .w');
-const lightUp=()=>{const r=man.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>{w.classList.toggle('lit',i<n);if(w.classList.contains('mark')&&i<n)w.classList.add('drawn')})};
-if(calm)ws.forEach(w=>w.classList.add('lit','drawn'));else{addEventListener('scroll',lightUp,{passive:true});lightUp()}
+const lightUp=()=>{if(!ws.length)return;const r=man.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>{w.classList.toggle('lit',i<n);if(w.classList.contains('mark')&&i<n)w.classList.add('drawn')})};
+if(!calm&&!preview)addEventListener('scroll',lightUp,{passive:true});
 
-/* pour qui */
-const who=[
- ['Pros','au bureau','Réunions, présentations, emails, appels clients, entretiens d\'embauche. On part de vos vrais documents et de vos vraies situations pour que chaque cours vous serve dès le lendemain.'],
- ['Étudiants','et examens','TOEIC, IELTS, Cambridge, bac : méthode pour chaque épreuve, sujets blancs chronométrés et corrigés détaillés.'],
- ['Ados','qui décrochent','Soutien scolaire, méthode de travail, et surtout reprendre confiance après de mauvaises notes. Les parents reçoivent un petit bilan chaque mois.'],
- ['Voyageurs','et expatriés','Aéroport, hôtel, médecin, location, démarches : on simule les situations avant le départ pour que vous soyez autonome sur place.'],
- ['Revenants','de l\'école','Vous avez tout oublié depuis le lycée ? On repart des bases, sans honte et à votre rythme.'],
- ['Timides','à l\'oral','Vous comprenez mais n\'osez pas répondre ? C\'est le cœur de ma méthode : on travaille la prise de parole avant la grammaire.']
-];
-$('#who').innerHTML=who.map(([a,b,d],i)=>`<div class="it rv"><button aria-expanded="false" aria-controls="w${i}"><h3>${a}<em>${b}</em></h3><span class="plus" aria-hidden="true"></span></button><div class="body" id="w${i}"><div><p>${d}</p></div></div></div>`).join('');
+/* interactions branchées une seule fois */
 $('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.parentElement,o=!it.classList.contains('open');it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
-
-/* thématiques */
-const C={b:['var(--blue)','var(--paper)'],l:['var(--lime)','var(--ink)'],p:['var(--paper)','var(--ink)']};
-const themes=[
- ['meeting','/ˈmiː.tɪŋ/','b','Anglais pro','Prendre la parole au travail.',['Se présenter, présenter son entreprise','Mener une réunion ou un call','Emails clairs et polis','Préparer un entretien']],
- ['small talk','/smɔːl tɔːk/','l','Conversation','Parler de tout, naturellement.',['Expressions du quotidien','Donner son avis, débattre','Raconter une anecdote','Comprendre séries et podcasts']],
- ['boarding','/ˈbɔː.dɪŋ/','p','Voyage','Être autonome partout.',['Transports, hôtel, restaurant','Gérer un imprévu','Demander son chemin','Préparer une expatriation']],
- ['score','/skɔːr/','b','Examens','Viser le score qu\'il vous faut.',['TOEIC, IELTS, Cambridge','Stratégie par épreuve','Examens blancs chronométrés','Oral du bac et du brevet']],
- ['through','/θruː/','l','Prononciation','Les sons qui font peur.',['Le « th », enfin','Accent tonique et intonation','Les erreurs typiques des francophones','Lire à voix haute sans stress']],
- ['grammar','/ˈɡræm.ər/','p','Grammaire','Les bases, sans prise de tête.',['Les temps expliqués simplement','Phrasal verbs utiles','Questions et négations','Mini-exercices de 5 minutes']]
-];
-$('#deck').innerHTML=themes.map(([w,ph,c,t,d,l],i)=>`<button class="fc" aria-label="${t} : retourner la carte"><div class="in"><div class="face front" style="--c:${C[c][0]};--t:${C[c][1]}"><small><span>${t}</span><span>${i+1}/${themes.length}</span></small><span class="ph">${ph}</span><h3>${w}</h3></div><div class="face back"><b>${t}</b><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></button>`).join('');
 const deck=$('#deck');
 deck.addEventListener('click',e=>{const c=e.target.closest('.fc');if(c)c.classList.toggle('flip')});
-const step=d=>{const c=deck.querySelector('.fc');deck.scrollBy({left:d*(c.offsetWidth+18),behavior:calm?'auto':'smooth'})};
+const step=d=>{const c=deck.querySelector('.fc');if(c)deck.scrollBy({left:d*(c.offsetWidth+18),behavior:calm?'auto':'smooth'})};
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{if($('#dict').classList.contains('open')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const r=deck.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
-
-/* confiance : curseur */
-const feel=[
- ['…','Je me fige complètement','On commence tout doucement : phrases courtes préparées ensemble, puis vous les dites à voix haute. Pas d\'improvisation tant que vous n\'êtes pas prêt·e.'],
- ['euh…','Je comprends mais je ne réponds pas','Le cas le plus fréquent. On travaille des réflexes de réponse simples et des phrases joker pour gagner du temps sans paniquer.'],
- ['so…','Je réponds, mais en cherchant mes mots','On enrichit votre vocabulaire actif sur vos sujets à vous, et on accepte les fautes pour gagner en fluidité.'],
- ['yes!','Je me débrouille plutôt bien','On passe aux vraies mises en situation : débats, présentations, appels, avec des retours précis après coup.'],
- ['let\'s go','Je suis à l\'aise','On peaufine : nuances, expressions idiomatiques, accent, et préparation d\'un objectif ambitieux.']
-];
 const fr=$('#fear');
-const setFeel=()=>{const v=+fr.value,[i,t,d]=feel[v];fr.style.setProperty('--p',v*25+'%');$('#fIco').textContent=i;$('#fAns').innerHTML=`<b>${t}</b><p>${d}</p>`};
-fr.addEventListener('input',setFeel);setFeel();
-const method=[['Écouter','On repère ce qui vous bloque : le téléphone, les réunions, l\'accent des natifs.'],['Oser','Vous parlez dès la première minute, sur des sujets que vous maîtrisez.'],['Corriger','Je corrige après coup, jamais en vous coupant. Chaque faute devient un progrès.'],['Mesurer','Un enregistrement au début et à la fin pour entendre la différence.']];
-$('#method').innerHTML=method.map(([t,d],i)=>`<div class="rv" style="transition-delay:${i*.08}s"><em>${['i','ii','iii','iv'][i]}.</em><b>${t}</b><p>${d}</p></div>`).join('');
-
-/* tarifs */
-const plans={solo:[['Découverte','0 €','20 min, offert',['Bilan de niveau','Objectifs clairs','3 conseils concrets'],0],['À l\'unité','35 €','l\'heure',['Cours de 60 min en visio','Support envoyé après','Vocabulaire de la séance'],0],['Pack 10 h','320 €','soit 32 € l\'heure',['10 cours de 60 min','Programme sur mesure','Exercices entre les cours','Questions par message'],1],['Conversation','20 €','les 30 min',['Oral uniquement','Idéal en complément','Retour écrit après'],0]],
- duo:[['Découverte','0 €','20 min, offert',['Bilan pour vous deux','Objectifs communs','3 conseils concrets'],0],['Duo','25 €','l\'heure, par personne',['60 min à deux','En couple, entre amis ou collègues','Support partagé'],0],['Pack duo 10 h','220 €','par personne',['10 cours de 60 min','Jeux de rôle à deux','Exercices entre les cours','Questions par message'],1],['Atelier','15 €','1 h 30, par personne',['4 à 6 participants','Un thème par atelier','Ambiance détendue'],0]]};
+const setFeel=()=>{const L=arr(S?.confidence?.levels);if(!L.length){$('#feel').hidden=true;return}$('#feel').hidden=false;fr.max=L.length-1;const v=Math.min(+fr.value,L.length-1),x=L[v]||{};fr.style.setProperty('--p',(L.length>1?v/(L.length-1)*100:100)+'%');$('#fIco').textContent=x.icon||'';$('#fAns').innerHTML=`<b>${esc(x.title)}</b><p>${esc(x.text)}</p>`};
+fr.addEventListener('input',setFeel);
 let mode='solo';
-const drawP=()=>{$('#tickets').innerHTML=plans[mode].map(([n,a,u,l,h])=>`<article class="tk ${h?'hot':''}">${h?'<span class="stamp">Le plus choisi</span>':''}<span class="nm">${n}</span><div class="amt">${a}</div><span class="u">${u}</span><hr><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${h?'':'alt'}" href="#reserver">Choisir</a></article>`).join('')};
-drawP();
+const drawP=()=>{const P=S.prices,list=arr(P[mode]);$('#tickets').innerHTML=list.map(t=>`<article class="tk ${t.highlight?'hot':''}">${t.highlight&&P.badge?`<span class="stamp">${esc(P.badge)}</span>`:''}<span class="nm">${esc(t.name)}</span><div class="amt">${esc(t.price)}</div><span class="u">${esc(t.unit)}</span><hr><ul>${arr(t.features).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${P.button?`<a class="btn ${t.highlight?'':'alt'}" href="#reserver">${esc(P.button)}</a>`:''}</article>`).join('')};
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawP()}));
-
-/* réservation */
-const slots=['Lun 18 h','Mar 12 h 30','Mer 9 h','Jeu 19 h','Sam 10 h'];
-$('#slots').innerHTML=slots.map((s,i)=>`<button type="button" class="slot" aria-pressed="${!i}">${s}</button>`).join('');
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)$$('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const ok=$('#ok');ok.textContent=`Merci ${$('#fn').value} ! Sur le vrai site, votre demande pour « ${$('.slot[aria-pressed=true]').textContent} » partira chez Clara. Ici, c'est une maquette : rien n'est envoyé.`;ok.style.display='block'});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const B=S.booking,ok=$('#ok');const slot=$('.slot[aria-pressed=true]')?.textContent||'';
+ const body=`Bonjour,\n\nJe souhaite réserver l'appel découverte.\n\nPrénom : ${$('#fn').value}\nEmail : ${$('#fm').value}\nNiveau : ${$('#fl').value}\nObjectif : ${$('#fo').value}\nCréneau : ${slot}\n\n${$('#fx').value}`;
+ ok.textContent=(B.success||'Merci !').replaceAll('{prenom}',$('#fn').value).replaceAll('{creneau}',slot);ok.style.display='block';
+ if(B.email&&!preview)location.href=`mailto:${encodeURIComponent(B.email)}?subject=${encodeURIComponent('Demande d\'appel découverte : '+$('#fn').value)}&body=${encodeURIComponent(body)}`});
 
 /* apparitions */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
-$$('.rv,.hero h1').forEach(el=>io.observe(el));
+
+/* rendu complet à partir du contenu */
+const SEC=[['who','#pour-qui'],['themes','#themes'],['confidence','#confiance'],['prices','#tarifs'],['booking','#reserver']];
+const THEME={blue:['var(--blue)','var(--paper)'],lime:['var(--lime)','var(--ink)'],paper:['var(--paper)','var(--ink)'],ink:['var(--ink)','var(--paper)']};
+let idx=[];
+function render(c){
+ S=c;const st=document.documentElement.style;
+ Object.entries(c.site?.colors||{}).forEach(([k,v])=>{if(/^#[0-9a-f]{3,8}$/i.test(v))st.setProperty('--'+k,v)});
+ document.title=c.site?.title||'Fluent Lab';
+ let md=$('meta[name=description]');if(!md){md=document.createElement('meta');md.name='description';document.head.append(md)}md.content=c.site?.description||'';
+ $$('[data-t]').forEach(el=>el.textContent=get(c,el.dataset.t)??'');
+ $$('[data-h]').forEach(el=>el.innerHTML=rt(get(c,el.dataset.h)));
+ $$('[data-s]').forEach(el=>el.hidden=c[el.dataset.s]?.show===false);
+ const logo=`${esc(c.site?.logo_left)}<i>/</i>${esc(c.site?.logo_right)}`;$('#logo').innerHTML=logo;$('#wordmark').innerHTML=logo;
+ const on=k=>c[k]&&c[k].show!==false;
+ $('#menu').innerHTML=SEC.filter(([k])=>on(k)&&c[k].menu).map(([k,h])=>`<a href="${h}">${esc(c[k].menu)}</a>`).join('');
+ $('#flinks').innerHTML=[on('booking')&&`<a href="#reserver">${esc(c.booking.menu||'Réserver')}</a>`,on('prices')&&`<a href="#tarifs">${esc(c.prices.menu||'Tarifs')}</a>`,'<a href="#top">Haut de page</a>'].filter(Boolean).join(' · ');
+ $('#dIn').placeholder=c.site?.search_placeholder||'';
+ /* hero */
+ const H=c.hero||{};words=arr(H.words).filter(w=>w.word);wi=0;sw.textContent=words[0]?.word||'';sp.textContent=words[0]?.phonetic||'';$('#swap').hidden=!words.length;
+ $('#h1').setAttribute('aria-label',[H.line1,words[0]?.word,(H.line3||'').replace(/\*/g,''),H.line4].filter(Boolean).join(' '));
+ $('#cta1').hidden=!on('booking')||!H.cta_main;$('#cta2').hidden=!on('prices')||!H.cta_second;
+ $('#seal').hidden=H.seal_show===false||!on('booking');$('#seal').setAttribute('aria-label',H.seal_text||'');
+ const tk=arr(c.ticker?.items).map(x=>`<span><s>${esc(x.wrong)}</s><em>→</em>${esc(x.right)}<i></i></span>`).join('');
+ $('#tick').innerHTML=tk+tk;$('#tickWrap').hidden=c.ticker?.show===false||!tk;
+ /* présentation */
+ const I=c.intro||{};const av=$('#avatar');
+ if(I.photo){av.className='avatar photo';av.innerHTML=`<img src="${esc(I.photo)}" alt="${esc(I.name)}">`}
+ else{av.className='avatar';av.innerHTML='<svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="74" r="40" fill="#f3f2ec"/><path d="M58 66c4-36 80-40 84 4-10-14-40-22-84-4z" fill="#0b0b0c"/><path d="M58 66c-6 30 0 60-10 76h30c-6-22-14-46-20-76z" fill="#0b0b0c"/><path d="M30 180c6-40 36-58 70-58s64 18 70 58z" fill="#c4ff3a"/><circle cx="86" cy="80" r="3.5" fill="#0b0b0c"/><circle cx="114" cy="80" r="3.5" fill="#0b0b0c"/><path d="M88 96q12 10 24 0" fill="none" stroke="#0b0b0c" stroke-width="3.5" stroke-linecap="round"/></svg>'}
+ $('#tags').innerHTML=arr(I.tags).map(t=>`<span>${esc(t)}</span>`).join('');
+ man.innerHTML=esc(I.manifest).replace(/\[\[(.+?)\]\]/g,'<span class="mark" data-shape="circle">$1</span>').replace(/__(.+?)__/g,'<span class="mark u" data-shape="under">$1</span>');
+ [...man.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)});n.replaceWith(f)}else n.classList.add('w')});
+ $$('.mark').forEach(m=>m.insertAdjacentHTML('beforeend',shapes[m.dataset.shape]));
+ ws=$$('#manifest .w');if(calm||preview)ws.forEach(w=>w.classList.add('lit','drawn'));else lightUp();
+ /* pour qui */
+ $('#who').innerHTML=arr(c.who?.items).map((x,i)=>`<div class="it rv"><button aria-expanded="false" aria-controls="w${i}"><h3>${esc(x.title)}<em>${esc(x.accent)}</em></h3><span class="plus" aria-hidden="true"></span></button><div class="body" id="w${i}"><div><p>${esc(x.text)}</p></div></div></div>`).join('');
+ /* thématiques */
+ const T=arr(c.themes?.items);
+ deck.innerHTML=T.map((x,i)=>{const [bg,fg]=THEME[x.color]||THEME.blue;return `<button class="fc" aria-label="${esc(x.label)} : retourner la carte"><div class="in"><div class="face front" style="--c:${bg};--t:${fg}"><small><span>${esc(x.label)}</span><span>${i+1}/${T.length}</span></small><span class="ph">${esc(x.phonetic)}</span><h3>${esc(x.word)}</h3></div><div class="face back"><b>${esc(x.label)}</b><p>${esc(x.summary)}</p><ul>${arr(x.points).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div></button>`}).join('');
+ /* confiance */
+ const L=arr(c.confidence?.levels);if(+fr.value>L.length-1)fr.value=Math.min(1,L.length-1);setFeel();
+ const M=arr(c.confidence?.method);$('#method').style.setProperty('--n',Math.max(1,M.length));$('#method').hidden=!M.length;
+ $('#method').innerHTML=M.map((x,i)=>`<div class="rv" style="transition-delay:${i*.08}s"><em>${roman(i+1)}.</em><b>${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join('');
+ /* tarifs */
+ const P=c.prices||{};const duo=P.show_duo!==false&&arr(P.duo).length>0;$('#seg').hidden=!duo;if(!duo&&mode==='duo')mode='solo';
+ $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode));drawP();
+ /* réservation */
+ const B=c.booking||{};
+ $('#coords').innerHTML=arr(B.contacts).map(x=>`<b>${esc(x.label)}</b><span>${esc(x.value)}</span>`).join('');
+ $('#fl').innerHTML=arr(B.levels).map(x=>`<option>${esc(x)}</option>`).join('');$('#flWrap').hidden=!arr(B.levels).length;
+ $('#fo').innerHTML=arr(B.goals).map(x=>`<option>${esc(x)}</option>`).join('');$('#foWrap').hidden=!arr(B.goals).length;
+ $('#slots').innerHTML=arr(B.slots).map((s,i)=>`<button type="button" class="slot" aria-pressed="${!i}">${esc(s)}</button>`).join('');$('#slotsWrap').hidden=!arr(B.slots).length;
+ /* dictionnaire */
+ const sec=(k,h,p,d,kw)=>on(k)?[{w:(c[k].kicker||c[k].menu||'').toLowerCase(),p,d,h,k:kw}]:[];
+ idx=[
+  {w:'accueil',p:'nom',d:'Haut de la page.',h:'#top'},
+  ...(on('intro')?[{w:(I.kicker||'présentation').toLowerCase(),p:'nom',d:`Qui est ${I.name||'votre prof'} et comment se passent les cours.`,h:'#presentation'}]:[]),
+  ...sec('who','#pour-qui','section',arr(c.who?.items).map(x=>x.title).join(', ')+'.'),
+  ...sec('themes','#themes','section',T.map(x=>x.label).join(', ')+'.'),
+  ...sec('confidence','#confiance','nom',(c.confidence?.lede||''),'peur timide stress blocage oral'),
+  ...sec('prices','#tarifs','nom pluriel',arr(P.solo).map(t=>`${t.name} ${t.price}`).join(', ')+'.','prix combien tarif'),
+  ...sec('booking','#reserver','verbe',B.lede||'','contact rendez-vous essai gratuit réserver'),
+  ...(on('who')?arr(c.who.items).map(x=>({w:(x.title+' '+x.accent).toLowerCase(),p:'public',d:x.text,h:'#pour-qui',open:x.title})):[]),
+  ...(on('themes')?T.map(x=>({w:(x.label||'').toLowerCase(),p:x.phonetic,d:(x.summary||'')+' '+arr(x.points).join(', ')+'.',h:'#themes',card:x.label})):[]),
+  ...(on('prices')?arr(P.solo).map(t=>({w:(t.name||'').toLowerCase(),p:'tarif',d:`${t.price}, ${t.unit}. ${P.tab_solo||''}.`,h:'#tarifs',m:'solo'})):[]),
+  ...(on('prices')&&duo?arr(P.duo).map(t=>({w:(t.name||'').toLowerCase(),p:'tarif duo',d:`${t.price}, ${t.unit}.`,h:'#tarifs',m:'duo'})):[]),
+  ...(c.ticker?.show!==false?arr(c.ticker?.items).map(x=>({w:x.right,p:'expression',d:`On ne dit pas « ${x.wrong} ». Une des erreurs travaillées en cours.`,h:'#top'})):[])
+ ].filter(x=>x.w);
+ /* apparitions */
+ if(preview)$$('.rv,.hero h1').forEach(el=>el.classList.add('in'));else $$('.rv:not(.in),.hero h1:not(.in)').forEach(el=>io.observe(el));
+ document.body.classList.remove('loading');
+}
 
 /* dictionnaire */
-const idx=[
- {w:'accueil',p:'nom',d:'Haut de la page.',h:'#top'},
- {w:'présentation',p:'nom',d:'Qui est Clara et comment se passent les cours.',h:'#presentation'},
- {w:'pour qui',p:'section',d:'Pros, étudiants, ados, voyageurs, débutants, timides.',h:'#pour-qui'},
- {w:'thématiques',p:'section',d:'Anglais pro, conversation, voyage, examens, prononciation, grammaire.',h:'#themes'},
- {w:'confiance',p:'nom',d:'Vaincre la peur de parler, méthode en 4 temps.',h:'#confiance',k:'peur timide stress blocage oral'},
- {w:'tarifs',p:'nom pluriel',d:'Découverte offerte, cours à 35 €, pack 10 h à 320 €.',h:'#tarifs',k:'prix combien'},
- {w:'réserver',p:'verbe',d:'Demander un appel découverte gratuit de 20 minutes.',h:'#reserver',k:'contact rendez-vous essai gratuit'},
- ...who.map(([a,b,d])=>({w:a.toLowerCase()+' '+b,p:'public',d,h:'#pour-qui',open:a})),
- ...themes.map(([w,ph,,t,d,l])=>({w:t.toLowerCase(),p:ph,d:d+' '+l.join(', ')+'.',h:'#themes',card:t})),
- ...plans.solo.map(([n,a,u])=>({w:n.toLowerCase(),p:'tarif',d:`${a}, ${u}. En individuel.`,h:'#tarifs',m:'solo'})),
- ...plans.duo.map(([n,a,u])=>({w:n.toLowerCase(),p:'tarif duo',d:`${a}, ${u}.`,h:'#tarifs',m:'duo'})),
- ...errs.map(([a,b])=>({w:b,p:'expression',d:`On ne dit pas « ${a} ». Une des erreurs travaillées en cours.`,h:'#top'}))
-];
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hl=(s,q)=>{const i=q?norm(s).indexOf(norm(q)):-1;return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const hl=(s,q)=>{s=String(s??'');const i=q?norm(s).indexOf(norm(q)):-1;return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))};
 const D=$('#dict'),dIn=$('#dIn'),dres=$('#dres');let hits=[],sel=0,back=null;
 const draw=()=>{const q=dIn.value.trim(),t=norm(q).split(/\s+/).filter(Boolean);
  hits=q?idx.filter(x=>t.every(v=>norm(x.w+' '+x.p+' '+x.d+' '+(x.k||'')).includes(v))):idx.slice(0,7);
@@ -498,8 +530,8 @@ const openD=()=>{back=document.activeElement;D.classList.add('open');dIn.value='
 const closeD=()=>{D.classList.remove('open');back?.focus?.()};
 const go=x=>{if(!x)return;closeD();
  if(x.m&&x.m!==mode)$(`.seg button[data-m=${x.m}]`).click();
- if(x.open){const it=[...$$('#who .it')].find(e=>e.querySelector('h3').firstChild.textContent===x.open);if(it&&!it.classList.contains('open'))it.querySelector('button').click()}
- const tgt=x.card?[...$$('.fc')].find(c=>c.querySelector('.back b').textContent===x.card):null;
+ if(x.open){const it=$$('#who .it').find(e=>e.querySelector('h3').firstChild.textContent===x.open);if(it&&!it.classList.contains('open'))it.querySelector('button').click()}
+ const tgt=x.card?$$('.fc').find(c=>c.querySelector('.back b').textContent===x.card):null;
  $(x.h).scrollIntoView({behavior:calm?'auto':'smooth'});
  if(tgt)setTimeout(()=>{tgt.scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest',inline:'start'});tgt.classList.add('flip')},calm?0:600)};
 $('#openD').addEventListener('click',openD);
@@ -511,6 +543,12 @@ document.addEventListener('keydown',e=>{const o=D.classList.contains('open');
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();o?closeD():openD()}
  else if(e.key==='/'&&!o&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();openD()}
  else if(e.key==='Escape'&&o)closeD()});
+
+/* chargement : content.json, ou brouillon envoyé par l'admin pour l'aperçu */
+if(preview){document.documentElement.classList.add('apercu');
+ addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin)return;const d=e.data||{};if(d.type==='fl-content'){const y=scrollY;render(d.content);scrollTo(0,y)}else if(d.type==='fl-scroll'){const t=$(d.to);if(t&&!t.hidden)t.scrollIntoView()}});
+ parent.postMessage({type:'fl-ready'},'*')}
+else fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(render).catch(()=>{document.body.classList.remove('loading');document.body.insertAdjacentHTML('beforeend','<div class="oops" role="alert">Le contenu du site n\'a pas pu être chargé. Rechargez la page dans un instant.</div>')});
 }
 </script>
 </body>
