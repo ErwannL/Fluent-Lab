@@ -1,0 +1,159 @@
+{
+  "site": {
+    "title": "Fluent Lab, cours d'anglais en ligne",
+    "description": "Cours particuliers d'anglais en visio : oser parler, anglais pro, examens, voyage. Appel découverte gratuit de 20 minutes.",
+    "logo_left": "fluent",
+    "logo_right": "lab",
+    "search_label": "Chercher",
+    "search_placeholder": "Tarif, thème, examen, peur de parler…",
+    "colors": {
+      "ink": "#0b0b0c",
+      "paper": "#f3f2ec",
+      "blue": "#2337ff",
+      "lime": "#c4ff3a"
+    }
+  },
+  "hero": {
+    "line1": "Ose",
+    "words": [
+      { "word": "parler", "phonetic": "/paʁ.le/" },
+      { "word": "speak", "phonetic": "/spiːk/" },
+      { "word": "oser", "phonetic": "/o.ze/" },
+      { "word": "dare", "phonetic": "/deər/" }
+    ],
+    "line3": "anglais*,*",
+    "line4": "même avec des fautes.",
+    "text": "Cours particuliers en visio avec Clara. On ne vous fait pas réciter des listes : on vous fait parler, de vous, de votre travail, de vos voyages, jusqu'à ce que l'anglais sorte tout seul.",
+    "cta_main": "Réserver l'appel gratuit",
+    "cta_second": "Voir les tarifs",
+    "seal_show": true,
+    "seal_text": "APPEL DÉCOUVERTE · 20 MIN · OFFERT ·",
+    "seal_badge": "Free!"
+  },
+  "ticker": {
+    "show": true,
+    "items": [
+      { "wrong": "I am agree", "right": "I agree" },
+      { "wrong": "I have 30 years", "right": "I'm 30" },
+      { "wrong": "actually = actuellement", "right": "actually = en fait" },
+      { "wrong": "I'm going to the doctor's since 2 days", "right": "I've been… for 2 days" },
+      { "wrong": "an information", "right": "some information" },
+      { "wrong": "depend of", "right": "depend on" },
+      { "wrong": "make a photo", "right": "take a photo" }
+    ]
+  },
+  "intro": {
+    "show": true,
+    "kicker": "Présentation",
+    "phonetic": "/pʁe.zɑ̃.ta.sjɔ̃/ · nom féminin",
+    "name": "Clara",
+    "role": "Prof d'anglais · cours en visio",
+    "photo": "",
+    "tags": ["Tous niveaux", "Ados et adultes", "Oral avant tout"],
+    "manifest": "Vous avez fait sept ans d'anglais à l'école et pourtant, au moment de parler, [[plus rien]] ne sort. Ce n'est pas un problème de niveau. C'est un problème de __confiance__. Mes cours servent à ça : un endroit où l'on peut se tromper, recommencer, et enfin [[parler]]."
+  },
+  "who": {
+    "show": true,
+    "menu": "Pour qui",
+    "kicker": "Pour qui",
+    "phonetic": "/fɔːr huː/",
+    "title": "Vous vous\nreconnaissez ?",
+    "subtitle": "Touchez une ligne pour voir comment on travaille ensemble.",
+    "items": [
+      { "title": "Pros", "accent": "au bureau", "text": "Réunions, présentations, emails, appels clients, entretiens d'embauche. On part de vos vrais documents et de vos vraies situations pour que chaque cours vous serve dès le lendemain." },
+      { "title": "Étudiants", "accent": "et examens", "text": "TOEIC, IELTS, Cambridge, bac : méthode pour chaque épreuve, sujets blancs chronométrés et corrigés détaillés." },
+      { "title": "Ados", "accent": "qui décrochent", "text": "Soutien scolaire, méthode de travail, et surtout reprendre confiance après de mauvaises notes. Les parents reçoivent un petit bilan chaque mois." },
+      { "title": "Voyageurs", "accent": "et expatriés", "text": "Aéroport, hôtel, médecin, location, démarches : on simule les situations avant le départ pour que vous soyez autonome sur place." },
+      { "title": "Revenants", "accent": "de l'école", "text": "Vous avez tout oublié depuis le lycée ? On repart des bases, sans honte et à votre rythme." },
+      { "title": "Timides", "accent": "à l'oral", "text": "Vous comprenez mais n'osez pas répondre ? C'est le cœur de ma méthode : on travaille la prise de parole avant la grammaire." }
+    ]
+  },
+  "themes": {
+    "show": true,
+    "menu": "Thèmes",
+    "kicker": "Thématiques",
+    "phonetic": "/ˈθiːmz/",
+    "title": "Ce qu'on\ntravaille",
+    "subtitle": "Des cartes mémo, comme en cours. Retournez-les pour voir le programme.",
+    "hint": "Astuce : flèches gauche et droite pour faire défiler.",
+    "items": [
+      { "word": "meeting", "phonetic": "/ˈmiː.tɪŋ/", "color": "blue", "label": "Anglais pro", "summary": "Prendre la parole au travail.", "points": ["Se présenter, présenter son entreprise", "Mener une réunion ou un call", "Emails clairs et polis", "Préparer un entretien"] },
+      { "word": "small talk", "phonetic": "/smɔːl tɔːk/", "color": "lime", "label": "Conversation", "summary": "Parler de tout, naturellement.", "points": ["Expressions du quotidien", "Donner son avis, débattre", "Raconter une anecdote", "Comprendre séries et podcasts"] },
+      { "word": "boarding", "phonetic": "/ˈbɔː.dɪŋ/", "color": "paper", "label": "Voyage", "summary": "Être autonome partout.", "points": ["Transports, hôtel, restaurant", "Gérer un imprévu", "Demander son chemin", "Préparer une expatriation"] },
+      { "word": "score", "phonetic": "/skɔːr/", "color": "blue", "label": "Examens", "summary": "Viser le score qu'il vous faut.", "points": ["TOEIC, IELTS, Cambridge", "Stratégie par épreuve", "Examens blancs chronométrés", "Oral du bac et du brevet"] },
+      { "word": "through", "phonetic": "/θruː/", "color": "lime", "label": "Prononciation", "summary": "Les sons qui font peur.", "points": ["Le « th », enfin", "Accent tonique et intonation", "Les erreurs typiques des francophones", "Lire à voix haute sans stress"] },
+      { "word": "grammar", "phonetic": "/ˈɡræm.ər/", "color": "paper", "label": "Grammaire", "summary": "Les bases, sans prise de tête.", "points": ["Les temps expliqués simplement", "Phrasal verbs utiles", "Questions et négations", "Mini-exercices de 5 minutes"] }
+    ]
+  },
+  "confidence": {
+    "show": true,
+    "menu": "Confiance",
+    "kicker": "Confiance en soi",
+    "phonetic": "/ˈkɒn.fɪ.dəns/",
+    "title": "La peur de parler, *ça se travaille.*",
+    "lede": "Beaucoup de mes élèves comprennent bien l'anglais mais se figent dès qu'il faut répondre. On s'occupe de ce blocage en premier, sans jugement et sans note.",
+    "question": "Quand quelqu'un me parle en anglais, je…",
+    "scale_low": "me fige",
+    "scale_high": "suis à l'aise",
+    "levels": [
+      { "icon": "…", "title": "Je me fige complètement", "text": "On commence tout doucement : phrases courtes préparées ensemble, puis vous les dites à voix haute. Pas d'improvisation tant que vous n'êtes pas prêt·e." },
+      { "icon": "euh…", "title": "Je comprends mais je ne réponds pas", "text": "Le cas le plus fréquent. On travaille des réflexes de réponse simples et des phrases joker pour gagner du temps sans paniquer." },
+      { "icon": "so…", "title": "Je réponds, mais en cherchant mes mots", "text": "On enrichit votre vocabulaire actif sur vos sujets à vous, et on accepte les fautes pour gagner en fluidité." },
+      { "icon": "yes!", "title": "Je me débrouille plutôt bien", "text": "On passe aux vraies mises en situation : débats, présentations, appels, avec des retours précis après coup." },
+      { "icon": "let's go", "title": "Je suis à l'aise", "text": "On peaufine : nuances, expressions idiomatiques, accent, et préparation d'un objectif ambitieux." }
+    ],
+    "method": [
+      { "title": "Écouter", "text": "On repère ce qui vous bloque : le téléphone, les réunions, l'accent des natifs." },
+      { "title": "Oser", "text": "Vous parlez dès la première minute, sur des sujets que vous maîtrisez." },
+      { "title": "Corriger", "text": "Je corrige après coup, jamais en vous coupant. Chaque faute devient un progrès." },
+      { "title": "Mesurer", "text": "Un enregistrement au début et à la fin pour entendre la différence." }
+    ]
+  },
+  "prices": {
+    "show": true,
+    "menu": "Tarifs",
+    "kicker": "Tarifs",
+    "phonetic": "/ˈpraɪ.sɪz/",
+    "title": "Simple,\n*sans engagement*",
+    "tab_solo": "En individuel",
+    "tab_duo": "En duo",
+    "show_duo": true,
+    "badge": "Le plus choisi",
+    "button": "Choisir",
+    "solo": [
+      { "name": "Découverte", "price": "0 €", "unit": "20 min, offert", "features": ["Bilan de niveau", "Objectifs clairs", "3 conseils concrets"], "highlight": false },
+      { "name": "À l'unité", "price": "35 €", "unit": "l'heure", "features": ["Cours de 60 min en visio", "Support envoyé après", "Vocabulaire de la séance"], "highlight": false },
+      { "name": "Pack 10 h", "price": "320 €", "unit": "soit 32 € l'heure", "features": ["10 cours de 60 min", "Programme sur mesure", "Exercices entre les cours", "Questions par message"], "highlight": true },
+      { "name": "Conversation", "price": "20 €", "unit": "les 30 min", "features": ["Oral uniquement", "Idéal en complément", "Retour écrit après"], "highlight": false }
+    ],
+    "duo": [
+      { "name": "Découverte", "price": "0 €", "unit": "20 min, offert", "features": ["Bilan pour vous deux", "Objectifs communs", "3 conseils concrets"], "highlight": false },
+      { "name": "Duo", "price": "25 €", "unit": "l'heure, par personne", "features": ["60 min à deux", "En couple, entre amis ou collègues", "Support partagé"], "highlight": false },
+      { "name": "Pack duo 10 h", "price": "220 €", "unit": "par personne", "features": ["10 cours de 60 min", "Jeux de rôle à deux", "Exercices entre les cours", "Questions par message"], "highlight": true },
+      { "name": "Atelier", "price": "15 €", "unit": "1 h 30, par personne", "features": ["4 à 6 participants", "Un thème par atelier", "Ambiance détendue"], "highlight": false }
+    ],
+    "fine": "Maquette : le prénom, les tarifs et les coordonnées sont des exemples à remplacer."
+  },
+  "booking": {
+    "show": true,
+    "menu": "Réserver",
+    "kicker": "Réservation",
+    "phonetic": "/ʁe.zɛʁ.va.sjɔ̃/",
+    "title": "Let's\n*talk.*",
+    "lede": "20 minutes en visio pour faire connaissance, évaluer votre niveau et fixer un objectif. C'est gratuit, et vous repartez avec trois conseils concrets même si vous ne continuez pas.",
+    "contacts": [
+      { "label": "Écrire", "value": "bonjour@fluent-lab.fr" },
+      { "label": "Où", "value": "Zoom ou Google Meet" },
+      { "label": "Réponse", "value": "sous 24 h, du lundi au samedi" }
+    ],
+    "email": "bonjour@fluent-lab.fr",
+    "levels": ["Je ne sais pas", "Débutant", "Intermédiaire", "Avancé"],
+    "goals": ["Oser parler", "Anglais pro", "Examen", "Voyage", "Pour mon enfant"],
+    "slots": ["Lun 18 h", "Mar 12 h 30", "Mer 9 h", "Jeu 19 h", "Sam 10 h"],
+    "submit": "Envoyer ma demande",
+    "success": "Merci {prenom} ! Votre messagerie s'ouvre avec la demande pour « {creneau} » déjà écrite : il ne reste qu'à l'envoyer."
+  },
+  "footer": {
+    "copyright": "© 2027 Fluent Lab · cours d'anglais en ligne"
+  }
+}
